@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --forest-green: #173f35;
+    --deep-green: #12352c;
+    --sage-green: #8a9b83;
+    --cream-paper: #f5f0e5;
+    --cream-paper-soft: #faf7f0;
+    --antique-gold: #c9ae78;
+    --warm-brown: #806b54;
+    --burgundy: #813f42;
+  }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background-color: var(--deep-green);
+    color: var(--cream-paper);
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0e2b24;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #8a9b83;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9ae78;
+  }
+}
+
+.font-serif-title {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+.font-serif-body {
+  font-family: 'Lora', Georgia, serif;
+}
+
+.font-handwriting {
+  font-family: 'Caveat', cursive;
+}
+
+.font-sans-ui {
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Aged Yellowed Parchment with subtle tea/coffee staining & patina */
+.aged-paper-texture {
+  background-color: #eeddb7;
+  background-image: 
+    radial-gradient(circle at 18% 22%, rgba(146, 110, 63, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(132, 98, 54, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 50% 12%, rgba(184, 147, 88, 0.15) 0%, transparent 35%),
+    radial-gradient(circle at 88% 18%, rgba(118, 86, 44, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 15% 85%, rgba(142, 106, 58, 0.2) 0%, transparent 42%),
+    radial-gradient(#806b54 0.75px, transparent 0.75px),
+    radial-gradient(#c9ae78 0.5px, #f1e3be 0.5px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px, 14px 14px;
+}
+
+/* Torn / Deckled Paper Edge (Vết xé giấy thủ công) */
+.torn-paper-edge {
+  clip-path: polygon(
+    0% 0.8%, 1.2% 0.2%, 2.5% 0.9%, 4% 0.1%, 5.5% 0.7%, 7.2% 0.2%, 9% 0.9%, 11% 0.3%, 13% 0.8%, 15.5% 0.1%, 17.5% 0.7%, 20% 0.2%, 22% 0.9%, 24.5% 0.3%, 27% 0.8%, 29.5% 0.1%, 32% 0.7%, 34.5% 0.2%, 37% 0.9%, 39.5% 0.2%, 42% 0.8%, 44.5% 0.1%, 47% 0.7%, 49.5% 0.3%, 52% 0.9%, 54.5% 0.2%, 57% 0.8%, 59.5% 0.1%, 62% 0.7%, 64.5% 0.3%, 67% 0.9%, 69.5% 0.2%, 72% 0.8%, 74.5% 0.1%, 77% 0.7%, 79.5% 0.3%, 82% 0.9%, 84.5% 0.2%, 87% 0.8%, 89.5% 0.1%, 92% 0.7%, 94.5% 0.3%, 97% 0.9%, 98.8% 0.2%, 100% 0.7%,
+    99.8% 4%, 99.2% 8%, 99.9% 12%, 99.1% 16%, 99.8% 21%, 99.3% 26%, 99.9% 31%, 99.2% 36%, 99.8% 42%, 99.1% 47%, 99.9% 53%, 99.2% 58%, 99.8% 64%, 99.1% 69%, 99.9% 75%, 99.2% 80%, 99.8% 86%, 99.3% 91%, 99.9% 96%, 99.4% 99.4%,
+    98.5% 99.9%, 96.5% 99.2%, 94% 99.8%, 91.5% 99.1%, 89% 99.8%, 86.5% 99.2%, 84% 99.9%, 81.5% 99.1%, 79% 99.8%, 76.5% 99.3%, 74% 99.9%, 71.5% 99.2%, 69% 99.8%, 66.5% 99.1%, 64% 99.9%, 61.5% 99.3%, 59% 99.8%, 56.5% 99.2%, 54% 99.9%, 51.5% 99.1%, 49% 99.8%, 46.5% 99.3%, 44% 99.9%, 41.5% 99.2%, 39% 99.8%, 36.5% 99.1%, 34% 99.9%, 31.5% 99.3%, 29% 99.8%, 26.5% 99.2%, 24% 99.9%, 21.5% 99.1%, 19% 99.8%, 16.5% 99.3%, 14% 99.9%, 11.5% 99.2%, 9% 99.8%, 6.5% 99.1%, 4% 99.9%, 2% 99.3%, 0% 99.5%,
+    0.7% 95%, 0.1% 90%, 0.8% 85%, 0.2% 80%, 0.9% 74%, 0.1% 68%, 0.8% 62%, 0.2% 56%, 0.9% 50%, 0.1% 44%, 0.8% 38%, 0.2% 32%, 0.9% 26%, 0.1% 20%, 0.8% 14%, 0.2% 8%, 0.8% 3%
+  );
+}
+
+/* Glowing Border Utilities */
+.glow-gold-border {
+  border-color: #c9ae78;
+  box-shadow: 
+    0 0 16px rgba(201, 174, 120, 0.42),
+    0 0 32px rgba(201, 174, 120, 0.18),
+    inset 0 0 12px rgba(201, 174, 120, 0.22);
+}
+
+.glow-card {
+  box-shadow:
+    0 0 20px rgba(201, 174, 120, 0.35),
+    0 0 45px rgba(201, 174, 120, 0.15),
+    0 12px 36px rgba(0, 0, 0, 0.4);
+}
+
+.glow-line {
+  box-shadow: 0 0 10px #c9ae78, 0 0 20px rgba(201, 174, 120, 0.6);
+}
+
+.glow-subtle {
+  filter: drop-shadow(0 0 8px rgba(201, 174, 120, 0.5));
+}
+
+/* Smooth motion animations */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 14px rgba(201, 174, 120, 0.4),
+      0 0 28px rgba(201, 174, 120, 0.18);
+  }
+  50% {
+    box-shadow: 
+      0 0 24px rgba(201, 174, 120, 0.7),
+      0 0 48px rgba(201, 174, 120, 0.35);
+  }
+}
+
+.animate-float {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3.5s ease-in-out infinite;
+}
+
+.paper-shadow {
+  box-shadow: 
+    0 1px 1px rgba(0,0,0,0.08), 
+    0 2px 2px rgba(0,0,0,0.08), 
+    0 4px 8px rgba(0,0,0,0.1), 
+    0 8px 24px rgba(18, 53, 44, 0.28),
+    0 16px 32px rgba(0,0,0,0.15);
+}
+
+.wax-seal-shadow {
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.25),
+    inset 0 -3px 4px rgba(0, 0, 0, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.45),
+    0 0 15px rgba(201, 174, 120, 0.4);
+}
+
+/* Snowfall & Golden dust keyframes */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10px) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(105vh) translateX(25px);
+    opacity: 0;
+  }
+}
+
+@keyframes goldensparkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.2);
+  }
+}
+
+.animate-snow {
+  animation: snowfall linear infinite;
+}
+
+.animate-sparkle {
+  animation: goldensparkle ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

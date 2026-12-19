@@ -1,0 +1,6 @@
+{
+  "name": "Fisch & Minou - Our First 100 Days",
+  "description": "A Little Christmas Letter - Một bức thư kỷ niệm 100 ngày yêu nhau và Giáng sinh ấm áp từ Minou gửi đến Fisch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
