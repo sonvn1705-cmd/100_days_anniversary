@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base: /100_days_anniversary/,
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
