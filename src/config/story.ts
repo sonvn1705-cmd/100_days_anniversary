@@ -120,7 +120,7 @@ export const STORY_CONFIG: StoryConfig = {
   dates: {
     startDate: "2026-09-14",
     countStartDayAsDayOne: true,
-    day100Date: "2026-12-22",
+    day100Date: "2026-12-23",
     christmasDate: "2026-12-25",
   },
   audio: {
@@ -143,7 +143,7 @@ export const STORY_CONFIG: StoryConfig = {
 
       "Nếu ai đó hỏi rằng một trăm ngày có đủ để tạo ra ảnh hưởng không, mình chắc sẽ trả lời là không. Nhưng một trăm ngày đầu tiên mình quen nhau thật lại chứa nhiều cảm xúc. Một hành trình mà mình không nghĩ sẽ có ngày bắt đầu, lại đã trọn vẹn kết thúc vào hôm nay. Những ngày đâu tiên chắc là những ngày tuyệt vời nhất. Lần đầu tiên, mình có một người để chờ đợi, để nhung nhớ. Mình trân trọng từng phút giây được ở bên bạn, quý trọng từng lần ôm, từng nụ hôn. Rồi cũng có những lần mình giận nhau, mặc dù chưa đến mức, nhưng mỗi lần như thế lại là một lần để mình hoàn thiện bản thân hơn. Dù mình vẫn chưa làm được gì nhiều, nhưng chắc chắn sau này sẽ có những \"món quà\" lớn hơn nhiều.",
 
-      "Ở Fisch, có một điều mà mình luôn trân trọng vô cùng: đó là sự hiện diện bình thản và vững chãi của cậu. Mỗi lần mệt mỏi hay có những âu lo vu vơ của cuộc sống thường nhật, chỉ cần được trò chuyện cùng cậu, mọi thứ dường như nhẹ nhõm hơn rất nhiều. Cảm giác có một người đặc biệt để chia sẻ từng niềm vui nhỏ xíu, để được là chính mình mà không cần gượng ép, là món quà ấm áp nhất mà mình nhận được trong năm nay.",
+      "Đối với mình mà nói, cá vẫn là một người rất đặc biệt. Mặc dù đã gặp gỡ nhiều người, có những người giỏi hơn, tốt hơn, nhưng chỉ duy nhất cá là khiến mình rung động. Có những đêm mình thực sự suy nghĩ, liệu đó có phải là lựa chọn đúng không, nhưng mình hiểu, đã là yêu thì chắc chắn, không thể suy nghĩ lí trí được. Cá là một người dễ tổn thương, dễ giận dữ, nhưng chính vì vậy mà mình là yêu thương, trân trọng bạn hơn. Đừng bao giờ tự hỏi tại sao mình thích bạn, bản thân mình cũng không biết rõ, có lẽ vì đấy là người mà con tim mình chọn.",
 
       "Mình không mong chúng ta phải hứa hẹn những điều quá xa xôi hay lớn lao. Điều mình mong nhất là ở hiện tại và những ngày tháng phía trước, chúng mình vẫn sẽ giữ được sự kiên nhẫn, lòng thấu hiểu và sự dịu dàng này dành cho nhau. Cùng nhau cười vì những trò đùa giản đơn, cùng nhau điềm tĩnh vượt qua những lúc chưa hoàn hảo, và cùng nhau trưởng thành hơn mỗi ngày.",
 
