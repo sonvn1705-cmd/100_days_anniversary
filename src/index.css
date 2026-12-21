@@ -44,7 +44,9 @@
 }
 
 .font-handwriting {
-  font-family: 'Caveat', cursive;
+  font-family: 'Oooh Baby', cursive;
+  font-weight: 400;
+  font-style: normal;
 }
 
 .font-sans-ui {
