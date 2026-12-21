@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
         </p>
 
         <p className="mt-3 text-xs font-sans text-[#8A9B83] max-w-md leading-relaxed">
-          Kỷ niệm 100 ngày yêu nhau (14.09.2026 – 22.12.2026) và Giáng sinh 25.12.2026.
+          Kỷ niệm 100 ngày yêu nhau (14.09.2026 – 23.12.2026) và Giáng sinh 25.12.2026.
           Món quà số được tạo bằng trọn vẹn sự dịu dàng và yêu thương.
         </p>
 
