@@ -119,7 +119,7 @@ export const STORY_CONFIG: StoryConfig = {
   },
   dates: {
     startDate: "2026-09-14",
-    countStartDayAsDayOne: true,
+    countStartDayAsDayOne: false,
     day100Date: "2026-12-23",
     christmasDate: "2026-12-25",
   },
@@ -136,7 +136,7 @@ export const STORY_CONFIG: StoryConfig = {
   },
   letter: {
     heading: "A letter for Fisch",
-    dateLabel: "Ngày 22 tháng 12 năm 2026 · Mùa đông",
+    dateLabel: "Ngày 23 tháng 12 năm 2026 · Mùa đông",
     openingGreeting: "Gửi Fisch của mình,",
     paragraphs: [
       "Những ngày cuối năm đôi khi lại là những ngày dài nhất, mà cũng là những ngày ngắn nhất. Nếu mỗi mùa đều có một sứ mệnh của nó thì chác hẳn mùa đông là để t nhìn lại một năm. Một năm, chiếu theo đời người thì cũng chẳng dài, nhưng mỗi một năm đều có những dấu ấn, những thành tựu, mà hơn cả, chính là lúc chúng ta đến với nhau, và ngay tại đây, ta lại có thời gian để nhìn lại một hành trình.",
@@ -164,7 +164,7 @@ export const STORY_CONFIG: StoryConfig = {
         iconType: "beginning",
       },
       {
-        date: "22.12.2026",
+        date: "23.12.2026",
         label: "Day 100",
         title: "One hundred days together.",
         description: "Tròn một trăm ngày đồng hành qua những điều nhỏ bé, gom góp thành yêu thương.",
