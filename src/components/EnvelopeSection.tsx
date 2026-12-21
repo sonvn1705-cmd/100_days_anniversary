@@ -107,7 +107,7 @@ export const EnvelopeSection: React.FC<EnvelopeProps> = ({ isOpen, onOpen }) => 
               <span className="font-handwriting text-base text-[#173F35]">
                 From Minou to Fisch
               </span>
-              <span className="text-[11px] font-sans text-[#806B54]">14.09 · 22.12</span>
+              <span className="text-[11px] font-sans text-[#806B54]">14.09 · 23.12</span>
             </div>
             <div className="space-y-2 my-auto opacity-75">
               <p className="font-handwriting text-xs sm:text-sm text-[#173F35]/70 line-clamp-3 italic">
