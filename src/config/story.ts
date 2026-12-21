@@ -145,9 +145,9 @@ export const STORY_CONFIG: StoryConfig = {
 
       "Đối với mình mà nói, cá vẫn là một người rất đặc biệt. Mặc dù đã gặp gỡ nhiều người, có những người giỏi hơn, tốt hơn, nhưng chỉ duy nhất cá là khiến mình rung động. Có những đêm mình thực sự suy nghĩ, liệu đó có phải là lựa chọn đúng không, nhưng mình hiểu, đã là yêu thì chắc chắn, không thể suy nghĩ lí trí được. Cá là một người dễ tổn thương, dễ giận dữ, nhưng chính vì vậy mà mình là yêu thương, trân trọng bạn hơn. Đừng bao giờ tự hỏi tại sao mình thích bạn, bản thân mình cũng không biết rõ, có lẽ vì đấy là người mà con tim mình chọn.",
 
-      "Mình không mong chúng ta phải hứa hẹn những điều quá xa xôi hay lớn lao. Điều mình mong nhất là ở hiện tại và những ngày tháng phía trước, chúng mình vẫn sẽ giữ được sự kiên nhẫn, lòng thấu hiểu và sự dịu dàng này dành cho nhau. Cùng nhau cười vì những trò đùa giản đơn, cùng nhau điềm tĩnh vượt qua những lúc chưa hoàn hảo, và cùng nhau trưởng thành hơn mỗi ngày.",
+      "\"Hi vọng càng lớn, thất vọng càng cao\". Một trăm ngày vẫn là quãng đường dài, nhưng không là gì so với một cuộc đời. Những lời hứa lớn lao cũng không chắc có được thực hiện, chi bằng ta hãy hứa với nhau những điều nhỏ nhoi trước. Mình mong bạn hãy tiếp tục tiếp về phía trước, dẫu vấp ngã vẫn đứng lên, duy trì một niềm tin vào cuộc sống. Những chuyện đã rồi thì bỏ qua nhé, cứ níu kéo cũng chẳng được gì. Và, hãy sống tiếp thế nhé, vậy mới là chính mình.",
 
-      "Mùa Giáng sinh năm nay cũng đã gõ cửa rồi. Mình mong Fisch của mình sẽ có một mùa lễ thật bình yên, sức khỏe luôn dồi dào và trái tim luôn ngập tràn những niềm vui ấm áp. Dù bên ngoài trời có lạnh đến đâu, mong rằng khi đọc lá thư này, cậu sẽ luôn cảm nhận được sự ấm áp từ tình cảm của mình.",
+      "Giáng sinh cũng đã đến trước cửa rồi. Để cho bạn kịp đón Giáng sinh, mình chỉ viết ngắn gọn thôi. Mình chúc bạn một mùa Giáng sinh vui vẻ, mạnh khỏe, ít gặp phiền phức. Chúc cho điểm cuối kì của bạn cũng được như ý, coi như là \"Cầu dừa đủ xoài\" nha. Nếu có vấn đề gì khó quá thì cứ nhờ ChatGPT nè, khá là tốt.",
     ],
     customMemoryPlaceholder: "[KỶ NIỆM RIÊNG CỦA CHÚNG MÌNH: Bạn có thể thay đoạn này bằng một kỷ niệm thật cụ thể, như một buổi tối dạo phố hay một lần cả hai cùng mỉm cười vì một điều giản dị]",
     closingGreeting: "With all my love,",
