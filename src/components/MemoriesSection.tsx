@@ -1,15 +1,125 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { ChevronLeft, ChevronRight, X, Camera, Calendar } from 'lucide-react';
 import { STORY_CONFIG, PhotoItem } from '../config/story';
+import botanicalPineFallback from '../assets/images/botanical_pine_engraving_1794060894027.jpg';
+import botanicalRosehipFallback from '../assets/images/botanical_rosehip_winter_1794060909015.jpg';
+
+const BASE_URL = import.meta.env.BASE_URL || './';
+
+const getFallbackAsset = (fallbackPath?: string): string => {
+  if (fallbackPath?.includes('rosehip')) {
+    return botanicalRosehipFallback;
+  }
+  return botanicalPineFallback;
+};
+
+/**
+ * Tạo danh sách URL ứng viên để ảnh hoạt động ổn định cả khi chạy local lẫn sau khi
+ * build/deploy lên GitHub Pages (kể cả subpath /<repo>/ và thư mục public/image hoặc public/images).
+ */
+const buildImageCandidates = (rawSrc: string): string[] => {
+  const trimmed = rawSrc.trim();
+  if (!trimmed) return [];
+
+  // Giữ nguyên nếu là URL tuyệt đối hoặc data/blob URI
+  if (/^(https?:\/\/|data:|blob:)/i.test(trimmed)) {
+    return [trimmed];
+  }
+
+  const normalized = trimmed.replace(/^(\.\/|\/)+/, '');
+  const cleanBase = BASE_URL.endsWith('/') ? BASE_URL : `${BASE_URL}/`;
+
+  const pathVariants: string[] = [normalized];
+
+  // Tự động thử cả hai tên thư mục public/images và public/image
+  if (normalized.startsWith('images/')) {
+    pathVariants.push(normalized.replace(/^images\//, 'image/'));
+  } else if (normalized.startsWith('image/')) {
+    pathVariants.push(normalized.replace(/^image\//, 'images/'));
+  } else {
+    pathVariants.push(`image/${normalized}`);
+    pathVariants.push(`images/${normalized}`);
+  }
+
+  const rawCandidates: string[] = [];
+  for (const variant of pathVariants) {
+    // 1. Đường dẫn tương đối theo vị trí trang hiện tại (an toàn cho GitHub Pages subpath)
+    rawCandidates.push(`./${variant}`);
+    // 2. Đường dẫn gắn BASE_URL từ Vite config
+    rawCandidates.push(`${cleanBase}${variant}`);
+  }
+
+  // Loại bỏ các URL trùng nhau sau khi resolve để tránh request lặp hoặc bỏ sót onError
+  const seenResolved = new Set<string>();
+  const uniqueCandidates: string[] = [];
+
+  for (const candidate of rawCandidates) {
+    let resolvedKey = candidate;
+    if (typeof window !== 'undefined') {
+      try {
+        resolvedKey = new URL(candidate, window.location.href).href;
+      } catch {
+        resolvedKey = candidate;
+      }
+    }
+    if (!seenResolved.has(resolvedKey)) {
+      seenResolved.add(resolvedKey);
+      uniqueCandidates.push(candidate);
+    }
+  }
+
+  return uniqueCandidates;
+};
 
 export const MemoriesSection: React.FC = () => {
   const [photos] = useState<PhotoItem[]>(STORY_CONFIG.photos);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+  const [candidateIndices, setCandidateIndices] = useState<Record<string, number>>({});
 
-  const handleImageError = (id: string) => {
-    setFailedImages((prev) => ({ ...prev, [id]: true }));
-  };
+  const candidatesMap = useMemo(() => {
+    const map: Record<string, string[]> = {};
+    for (const item of photos) {
+      map[item.id] = buildImageCandidates(item.imageSrc);
+    }
+    return map;
+  }, [photos]);
+
+  const getImageState = useCallback(
+    (item: PhotoItem): { src: string; isUsingFallback: boolean } => {
+      const candidates = candidatesMap[item.id] || [];
+      const currentIndex = candidateIndices[item.id] ?? 0;
+
+      if (currentIndex < candidates.length) {
+        return {
+          src: candidates[currentIndex],
+          isUsingFallback: false,
+        };
+      }
+
+      return {
+        src: getFallbackAsset(item.fallbackIllustration),
+        isUsingFallback: true,
+      };
+    },
+    [candidatesMap, candidateIndices]
+  );
+
+  const handleImageError = useCallback(
+    (id: string) => {
+      const totalCandidates = (candidatesMap[id] || []).length;
+      setCandidateIndices((prev) => {
+        const current = prev[id] ?? 0;
+        if (current >= totalCandidates) {
+          return prev;
+        }
+        return {
+          ...prev,
+          [id]: current + 1,
+        };
+      });
+    },
+    [candidatesMap]
+  );
 
   const openLightbox = (index: number) => {
     setSelectedPhotoIndex(index);
@@ -21,12 +131,12 @@ export const MemoriesSection: React.FC = () => {
 
   const nextPhoto = useCallback(() => {
     if (selectedPhotoIndex === null) return;
-    setSelectedPhotoIndex((prev) => ((prev! + 1) % photos.length));
+    setSelectedPhotoIndex((prev) => (prev! + 1) % photos.length);
   }, [selectedPhotoIndex, photos.length]);
 
   const prevPhoto = useCallback(() => {
     if (selectedPhotoIndex === null) return;
-    setSelectedPhotoIndex((prev) => ((prev! - 1 + photos.length) % photos.length));
+    setSelectedPhotoIndex((prev) => (prev! - 1 + photos.length) % photos.length);
   }, [selectedPhotoIndex, photos.length]);
 
   // Keyboard navigation
@@ -41,6 +151,9 @@ export const MemoriesSection: React.FC = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedPhotoIndex, nextPhoto, prevPhoto]);
+
+  const activePhoto = selectedPhotoIndex !== null ? photos[selectedPhotoIndex] : null;
+  const activeImageState = activePhoto ? getImageState(activePhoto) : null;
 
   return (
     <section
@@ -69,10 +182,7 @@ export const MemoriesSection: React.FC = () => {
       {/* Polaroid Grid with Glowing Borders */}
       <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-center justify-center px-2">
         {photos.map((item, index) => {
-          const isFailed = failedImages[item.id];
-          const displaySrc = isFailed
-            ? item.fallbackIllustration || '/src/assets/images/botanical_pine_engraving_1794060894027.jpg'
-            : item.imageSrc;
+          const { src: displaySrc, isUsingFallback } = getImageState(item);
 
           return (
             <div
@@ -106,13 +216,14 @@ export const MemoriesSection: React.FC = () => {
                   <img
                     src={displaySrc}
                     alt={item.title}
+                    referrerPolicy="no-referrer"
                     onError={() => handleImageError(item.id)}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
 
                   {/* Fallback Notice Overlay if file hasn't been uploaded yet */}
-                  {isFailed && (
+                  {isUsingFallback && (
                     <div className="absolute inset-x-2 bottom-2 bg-[#173F35]/90 backdrop-blur-xs px-2.5 py-1.5 rounded text-[11px] font-sans text-[#F5F0E5] flex items-center justify-between border border-[#C9AE78]/50 shadow-md">
                       <span className="flex items-center gap-1.5 text-[#C9AE78]">
                         <Camera className="w-3 h-3" />
@@ -145,7 +256,7 @@ export const MemoriesSection: React.FC = () => {
       </div>
 
       {/* Lightbox Modal with Glowing Border */}
-      {selectedPhotoIndex !== null && (
+      {activePhoto && activeImageState && (
         <div
           role="dialog"
           aria-modal="true"
@@ -196,13 +307,10 @@ export const MemoriesSection: React.FC = () => {
           >
             <div className="relative aspect-[4/3] w-full bg-[#EFE8D8] rounded-lg overflow-hidden border border-[#806B54]/30 shadow-inner">
               <img
-                src={
-                  failedImages[photos[selectedPhotoIndex].id]
-                    ? photos[selectedPhotoIndex].fallbackIllustration ||
-                      '/src/assets/images/botanical_pine_engraving_1794060894027.jpg'
-                    : photos[selectedPhotoIndex].imageSrc
-                }
-                alt={photos[selectedPhotoIndex].title}
+                src={activeImageState.src}
+                alt={activePhoto.title}
+                referrerPolicy="no-referrer"
+                onError={() => handleImageError(activePhoto.id)}
                 className="w-full h-full object-contain"
               />
             </div>
@@ -210,18 +318,18 @@ export const MemoriesSection: React.FC = () => {
             {/* Lightbox Caption */}
             <div className="mt-5 text-center">
               <div className="flex items-center justify-center gap-2 text-xs font-sans text-[#8A9B83] mb-1">
-                <span>{photos[selectedPhotoIndex].placeholderKey}</span>
+                <span>{activePhoto.placeholderKey}</span>
                 <span>·</span>
-                <span>{photos[selectedPhotoIndex].date}</span>
+                <span>{activePhoto.date}</span>
               </div>
               <h3 className="font-serif-title font-semibold text-2xl text-[#173F35]">
-                {photos[selectedPhotoIndex].title}
+                {activePhoto.title}
               </h3>
               <p className="mt-1 font-serif-body italic text-base text-[#806B54]">
-                "{photos[selectedPhotoIndex].caption}"
+                "{activePhoto.caption}"
               </p>
               <p className="text-[11px] font-sans text-[#8A9B83] mt-3">
-                Ảnh {selectedPhotoIndex + 1} trên {photos.length} · Dùng phím mũi tên hoặc Esc
+                Ảnh {selectedPhotoIndex! + 1} trên {photos.length} · Dùng phím mũi tên hoặc Esc
               </p>
             </div>
           </div>
