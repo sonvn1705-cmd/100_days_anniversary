@@ -180,7 +180,7 @@ export const MemoriesSection: React.FC = () => {
       </div>
 
       {/* Polaroid Grid with Glowing Borders */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-center justify-center px-2">
+      <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-center gap-8 sm:gap-10 px-2">
         {photos.map((item, index) => {
           const { src: displaySrc, isUsingFallback } = getImageState(item);
 
